@@ -278,14 +278,16 @@ function serializeNode(node, ctx) {
     const rw = rewriteHref(href, ctx.docId);
     const children = (node.childNodes || []).map((c) => serializeNode(c, ctx)).join('');
     const title = attr(node, 'title');
+    const rawStyle = attr(node, 'style');
     const aCls = cls ? ` className=${JSON.stringify(cls)}` : '';
     const aId = id ? ` id=${JSON.stringify(id)}` : '';
     const aTitle = title ? ` title=${JSON.stringify(title)}` : '';
+    const aStyle = rawStyle ? ` style={${JSON.stringify(styleObjFromString(rawStyle))}}` : '';
     if (rw.kind === 'link') {
-      return `<Link to=${JSON.stringify(rw.to)}${aId}${aCls}${aTitle}>${children}</Link>`;
+      return `<Link to=${JSON.stringify(rw.to)}${aId}${aCls}${aTitle}${aStyle}>${children}</Link>`;
     }
     const target = rw.kind === 'external' ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return `<a href=${JSON.stringify(rw.to)}${aId}${aCls}${aTitle}${target}>${children}</a>`;
+    return `<a href=${JSON.stringify(rw.to)}${aId}${aCls}${aTitle}${aStyle}${target}>${children}</a>`;
   }
 
   if (tag === 'img') {
@@ -439,6 +441,9 @@ cssParts.push(scopedStarting);
 
 const lpCss = readMaybeGz(path.join(archRoot, 'lp/css/common.min.css'));
 cssParts.push(rewriteAndScopeCss(lpCss, 'lp/css/common.min.css', '.ddon-lp-page', true));
+
+const lpDefultCss = readMaybeGz(path.join(archRoot, 'lp/css/lp.defult.css'));
+cssParts.push(rewriteAndScopeCss(lpDefultCss, 'lp/css/lp.defult.css', '.ddon-lp-page', true));
 
 fs.mkdirSync(path.dirname(cssOutPath), { recursive: true });
 fs.writeFileSync(cssOutPath, cssParts.join('\n\n'), 'utf8');

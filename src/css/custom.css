@@ -8,15 +8,28 @@
   --ifm-color-primary-lighter: #b3ab8c;
   --ifm-color-primary-lightest: #c3bda3;
   --ifm-font-family-base: Osaka, 'メイリオ', Meiryo, 'ＭＳ Ｐゴシック', sans-serif;
-  --ifm-navbar-height: 54px;
+  --ifm-background-color: transparent;
+  --ifm-navbar-height: 60px;
   --pm-serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'MS PMincho', serif;
   --pm-gold: #a39a72;
+  --pm-text-light: #dad7d7;
 }
 
-html, body {
-  background: #141210;
+/* ---- Season 3 backdrop (matching ddon-members) ---- */
+html {
+  background: url(/assets/common.jpg) no-repeat center top #dcdcdc;
+  background-size: max(100%, 1920px) auto;
   margin: 0;
   padding: 0;
+}
+body {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+.ddon-starting-page {
+  background: transparent !important;
+  padding: 12px 0 36px !important;
 }
 
 /* Hide Docusaurus left doc sidebar since this site is fullscreen-faithful with top navbar + dropdown */
@@ -24,112 +37,139 @@ aside.theme-doc-sidebar-container { display: none !important; }
 main[class*="docMainContainer"] { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
 .container.padding-top--md.padding-bottom--lg { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
 .row, .col { margin: 0 !important; padding: 0 !important; }
+button[class*="backToTopButton"] { display: none !important; }
 
-/* ---- global navigation matching sibling DDON archives ---- */
+/* ---- Season 3 global navigation (matching ddon-members) ---- */
 .pm-header-wrap {
   position: relative;
   z-index: 200;
   width: 100%;
-  background: linear-gradient(180deg, #211e19 0%, #11100e 100%);
-  border-bottom: 1px solid #4d432e;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  max-width: 1017px;
+  min-height: 88px;
+  margin: 23px auto 0;
+  background: url(/assets/_parts_ui_globalnavi_bg2.png) no-repeat center top;
 }
 .navbar {
   position: relative;
   background: transparent;
   box-shadow: none;
-  height: 50px;
+  height: 60px;
   padding: 0;
 }
 .navbar__inner {
-  max-width: 980px;
-  height: 50px;
+  max-width: 960px;
+  height: 60px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 10px 28px 0;
+  background: none;
 }
 .navbar__items { height: 100%; }
 .navbar__item { padding: 0; }
 .gnavi-tab,
 .navbar__link.gnavi-tab {
   display: block;
-  padding: 0 16px;
+  padding: 0 18px;
   font-family: var(--pm-serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: bold;
-  line-height: 50px;
+  line-height: 46px;
   letter-spacing: 0.02em;
-  color: #b7ae94;
-  text-shadow: 0 1px 2px #000;
-  border-right: 1px solid rgba(163, 154, 114, 0.25);
+  color: #a8a291;
+  text-shadow: 0 0 2px #000, 0 1px 1px #000;
+  background: url(/assets/_parts_ui_globalnavi_border.png) no-repeat right center;
   white-space: nowrap;
 }
 .navbar__link.gnavi-current,
 .navbar__link.gnavi-current:hover {
   color: #fffaf0;
-  text-shadow: 0 0 8px rgba(232, 198, 110, 0.75), 0 1px 2px #000;
+  text-shadow: 0 0 6px rgba(255, 232, 165, 0.95), 0 0 12px rgba(212, 162, 54, 0.85), 0 1px 1px #000;
   position: relative;
 }
 .navbar__link.gnavi-current::after {
   content: '';
   position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: 2px;
+  left: 12%;
+  right: 12%;
+  bottom: 4px;
   height: 2px;
-  background: radial-gradient(ellipse at center, #fff0bd 0%, rgba(232, 198, 110, 0.6) 60%, transparent 100%);
+  background: radial-gradient(ellipse at center, #fff0bd 0%, rgba(232, 198, 110, 0.65) 45%, rgba(232, 198, 110, 0) 75%);
 }
-.navbar__link.gnavi-simple { font-size: 13px; color: #cfc6a2; border-right: none; }
-.navbar__link.gnavi-simple:hover { color: #fff; text-decoration: none; }
-a.gnavi-tab, a.gnavi-tab:hover { text-decoration: none; color: #fffaf0; }
+.navbar__link.gnavi-simple,
+.navbar__items--right .navbar__link {
+  font-size: 13px;
+  color: #c9c09a;
+  background: none;
+}
+.navbar__link.gnavi-simple:hover,
+.navbar__items--right .navbar__link:hover {
+  color: #fff;
+  text-decoration: none;
+}
+a.gnavi-tab, a.gnavi-tab:hover { text-decoration: none; }
+a.gnavi-tab:hover { color: #fffaf0; }
 
 /* ---- Starting dropdown ---- */
 .pm-gnavi-shop { position: relative; }
 .pm-gnavi-shop-menu {
   display: none;
   position: absolute;
-  top: 100%;
+  top: 48px;
   left: 0;
-  min-width: 210px;
+  min-width: 230px;
   margin: 0;
-  padding: 4px 0;
+  padding: 0;
   list-style: none;
-  background: #1b1915;
-  border: 1px solid #6b5e3f;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
+  background: #191919;
+  border: 1px solid #343334;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
   z-index: 250;
 }
 .pm-gnavi-shop.is-open .pm-gnavi-shop-menu,
 .pm-gnavi-shop:hover .pm-gnavi-shop-menu { display: block; }
+.pm-gnavi-shop-item { border-bottom: 1px solid #2b2a28; }
+.pm-gnavi-shop-item:last-child { border-bottom: 0; }
 .pm-gnavi-shop-item a {
   display: block;
-  padding: 8px 14px;
-  color: #e6dec5;
+  padding: 10px 20px 10px 18px;
+  color: #dad7d7;
   font-size: 13px;
+  line-height: 1.4;
   text-decoration: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
 }
-.pm-gnavi-shop-item:last-child a { border-bottom: none; }
-.pm-gnavi-shop-item a:hover { background: #312b20; color: #fff7dd; text-decoration: underline; }
+.pm-gnavi-shop-item a:hover { background-color: #2f2e2b; color: #fff; text-decoration: none; }
 
 /* ---- Breadcrumbs ---- */
 .pm-crumbs {
-  max-width: 980px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 930px;
   margin: 0 auto;
-  padding: 4px 18px 6px;
+  padding: 3px 28px 5px;
+  line-height: 20px;
   font-size: 12px;
-  color: #a99f83;
+  position: relative;
 }
 .pm-crumbs ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.pm-crumbs li + li::before { content: '›'; margin-right: 6px; color: #7a7058; }
-.pm-crumbs a { color: #dfd4b2; text-decoration: none; }
-.pm-crumbs a:hover { text-decoration: underline; color: #fff; }
+.pm-crumbs li { color: #dad7d7; }
+.pm-crumbs li + li::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 10px;
+  margin: 0 10px 0 12px;
+  background: url(/assets/_parts_ui_globalnavi_pankuzu_arrow.png) no-repeat center;
+}
+.pm-crumbs li:not(:last-child) span,
+.pm-crumbs a { color: var(--pm-gold); text-decoration: none; }
+.pm-crumbs a:hover { color: #fff; text-decoration: underline; }
+.pm-crumbs li:only-child span { color: var(--pm-gold); }
 
 /* ---- Capture date footer ---- */
 .pm-meta {
@@ -162,18 +202,96 @@ a.gnavi-tab, a.gnavi-tab:hover { text-decoration: none; color: #fffaf0; }
 .ddon-starting-page .platform_select p { color: #222; }
 .ddon-starting-page .platform_select ul li a { color: #222 !important; }
 
+/* ---- Starting Guide div.table (dl/dt/dd) layout fix for border-box ---- */
+@media screen and (min-width: 481px) {
+  .ddon-starting-page .contents div.table dl {
+    display: flex;
+    align-items: stretch;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    background: #fff;
+  }
+  .ddon-starting-page .contents div.table dl dt {
+    float: none;
+    flex: 0 0 20%;
+    width: 20%;
+    margin: 0 !important;
+    box-sizing: border-box;
+    background: #e8e8e8;
+    border-right: 1px solid #333;
+  }
+  .ddon-starting-page .contents div.table dl dt.fig {
+    margin: 0 !important;
+    padding: 8px;
+    background: #fff;
+  }
+  .ddon-starting-page .contents div.table dl dd {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 6px 8px;
+    border-left: none;
+    background: #fff;
+  }
+  .ddon-starting-page .contents div.table.t100 dl dt { flex-basis: 116px; width: 116px; }
+  .ddon-starting-page .contents div.table.t150 dl dt { flex-basis: 166px; width: 166px; }
+  .ddon-starting-page .contents div.table.t200 dl dt { flex-basis: 216px; width: 216px; }
+  .ddon-starting-page .contents div.table.t240 dl dt { flex-basis: 256px; width: 256px; }
+}
+@media screen and (max-width: 480px) {
+  .ddon-starting-page .contents div.table dl { margin: 4px 0 0 !important; }
+  .ddon-starting-page .contents div.table dl:first-child { margin-top: 0 !important; }
+  .ddon-starting-page .contents div.table dl dt,
+  .ddon-starting-page .contents div.table dl dd { margin: 0 !important; }
+}
+html[lang="en"] .ddon-starting-page .contents div.table dl,
+html[lang="en"] .ddon-starting-page .contents table,
+html[lang="en"] .ddon-starting-page .contents table th,
+html[lang="en"] .ddon-starting-page .contents table td {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+.ddon-starting-page .btn_top { display: none !important; }
+
+/* ---- Mandragora scroll-to-top button ---- */
+#pageTopBtn {
+  position: fixed;
+  bottom: 25px;
+  right: -120px;
+  width: 94px;
+  height: 100px;
+  z-index: 50;
+  transition: right 0.2s linear;
+}
+#pageTopBtn.is-visible { right: 10px; }
+.pm-pagetop {
+  display: block;
+  width: 94px;
+  height: 100px;
+  padding: 0;
+  border: 0;
+  background: url(/assets/mandragora_pagetop.png) no-repeat top left;
+  cursor: pointer;
+}
+.pm-pagetop:hover { background-position: bottom left; }
+@media screen and (max-width: 679px) { #pageTopBtn { display: none; } }
+
 /* ---- English locale readability over LP Japanese sprite graphics ---- */
-html[lang="en"] .ddon-lp-page #mv .catch p,
-html[lang="en"] .ddon-lp-page #mv .award p {
+html[lang="en"] .ddon-lp-page #mv .catch p {
+  position: absolute;
+  top: -36px;
+  right: 0;
   display: inline-block;
-  margin-top: 6px;
+  margin: 0;
   padding: 4px 10px;
-  background: rgba(12, 10, 8, 0.78);
+  background: rgba(12, 10, 8, 0.82);
   border: 1px solid rgba(180, 155, 90, 0.45);
   border-radius: 4px;
   color: #f6eed6;
   font-size: 13px;
   line-height: 1.4;
+  white-space: nowrap;
 }
 html[lang="en"] .ddon-lp-page #what .contents .catch,
 html[lang="en"] .ddon-lp-page #what .contents .read {

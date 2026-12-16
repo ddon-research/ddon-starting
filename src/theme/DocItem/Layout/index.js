@@ -3,6 +3,7 @@ import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import ContentVisibility from '@theme/ContentVisibility';
 import DocItemContent from '@theme/DocItem/Content';
 import { useLocale } from '@site/src/components/locale';
+import PageTopButton from '@site/src/components/PageTopButton';
 import dates from '@site/src/data/dates.generated.json';
 
 function PageDates({ id }) {
@@ -66,6 +67,7 @@ export default function DocItemLayout({ children }) {
       <div className="pm-meta">
         <PageDates id={metadata.id} />
       </div>
+      <PageTopButton />
     </div>
   );
 }

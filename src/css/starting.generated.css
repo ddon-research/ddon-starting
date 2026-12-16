@@ -1059,3 +1059,95 @@
 .ddon-lp-page #movie h2 { background-repeat: no-repeat; background-position: center center; }
 .ddon-lp-page #hd li.capcom img,
 .ddon-lp-page #hd li.cog img { width: auto; max-width: 100%; height: auto; }
+
+
+
+.ddon-lp-page #mv{width:100%;background:#030304;}
+.ddon-lp-page #mv .start{width:400px;}
+.ddon-lp-page #mv .download{width:400px;height:66px;}
+.ddon-lp-page #mv .download a{width:233px;height:66px;display:block;margin:0 auto;background:url(/img/lp/img/season3_0/download.png) no-repeat;}
+
+
+.ddon-lp-page #mv .logo{background:url(/img/lp/img/season3_0_1/logo.png);background-repeat:no-repeat;position:absolute;overflow:hidden;text-indent: 100%;white-space: nowrap;}
+
+.ddon-lp-page #mv .read{display:none;}
+
+/* 横幅740以下（SP） */
+@media screen and (max-width: 740px){
+	.ddon-lp-page #mv .contents{padding-top: 105%;}
+	.ddon-lp-page #mv .logo{width:60%;padding-top:55%;margin:0 auto;position:absolute;top:-38px;left:0;right:0;margin:0 auto;background-size:contain;}
+	.ddon-lp-page #mv .award{left:5px;right:auto;}
+	.ddon-lp-page #mv .inr{background-image:url(/img/lp/img/season3_0_1/mv_sp.jpg);background-repeat: no-repeat;background-size:contain;background-position:top center !important;}
+	.ddon-lp-page #mv .catch{display:none;}
+	.ddon-lp-page #mv .read{width:100%;padding-top:90%;background-image:url(/img/lp/img/season3_0_1/read.png);background-position:top center;background-size:contain;background-repeat:no-repeat;margin:5px 0 15px;}
+
+
+	.ddon-lp-page #mv .start{max-width:460px;width:85%;margin:0 auto;}
+	.ddon-lp-page #mv .start a{width:100%;padding-top:35%;display:block;margin: 0 auto;background:url(/img/lp/img/season3_0/start_sp.png) no-repeat;background-size:contain;position:relative;}
+	.ddon-lp-page #mv .start a::after{
+		content:'';width:100%;height:100%;display:block;background:url(/img/lp/img/season3_0/start_sp_ov.png) no-repeat;background-size:contain;position:absolute;top:0;left:0;
+		animation: cloudmove 2s linear infinite;
+		-webkit-animation: cloudmove 2s linear infinite;
+		-moz-animation: cloudmove 2s linear infinite;
+	}
+}
+
+/* 横幅740以上（PC） */
+@media screen and (min-width: 741px){
+	.ddon-lp-page #mv .inr{background:url(/img/lp/img/season3_0_1/mv.jpg) no-repeat center center;position:relative;}
+	.ddon-lp-page #mv .logo{width:540px;height:351px;left:0;top:0;background-size:contain;}
+	.ddon-lp-page #mv .slider{left:0;right:0;margin:0 auto;bottom:34px;}
+	.ddon-lp-page #mv .inr{background-size:cover;}
+	.ddon-lp-page #mv .inr .contents{height:900px;}
+	.ddon-lp-page #mv .catch{width:159px;height:759px;background-image:url(/img/lp/img/season3_0_1/catch.png);position:absolute;right:20px;top:50px;}
+	.ddon-lp-page #mv .award{position:absolute;right:175px;bottom:50px;}
+	.ddon-lp-page #mv .read{width:430px;height:443px;background-image:url(/img/lp/img/season3_0_1/read.png);position:absolute;top:20px;left:10px;}
+	.ddon-lp-page #mv .start{position:absolute;left:20px;bottom:100px;}
+	.ddon-lp-page #mv .start a{width:313px;height:309px;display:block;margin: 0 auto;background:url(/img/lp/img/season3_0/start.png) no-repeat;position:relative;}
+	.ddon-lp-page #mv .start a::after{
+		content:'';width:313px;height:309px;display:block;background:url(/img/lp/img/season3_0/start_ov.png) no-repeat top left;position:absolute;top:0;left:0;opacity:0;
+		-webkit-transition-property: all;-webkit-transition-duration: 0.2s;-webkit-transition-timing-function: linear;
+		-ms-transition-property: all;-ms-transition-duration: 0.2s;-ms-transition-timing-function: easeOutCubic;
+		transition-property: all;transition-duration: 0.2;transition-timing-function: linear;
+		animation: cloudmove 2s linear infinite;
+		-webkit-animation: cloudmove 2s linear infinite;
+		-moz-animation: cloudmove 2s linear infinite;
+	}
+	.ddon-lp-page #mv .start a::before{
+		content:'';width:313px;height:309px;display:block;background:url(/img/lp/img/season3_0/start_ov.png) no-repeat top left;position:absolute;top:0;left:0;opacity:0;
+		-webkit-transition-property: all;-webkit-transition-duration: 0.2s;-webkit-transition-timing-function: linear;
+		-ms-transition-property: all;-ms-transition-duration: 0.2s;-ms-transition-timing-function: easeOutCubic;
+		transition-property: all;transition-duration: 0.2;transition-timing-function: linear;
+	}
+	.ddon-lp-page #mv .start a:hover::before{opacity:0.8;}
+	.ddon-lp-page #mv .download{position:absolute;left:20px;bottom:50px;}
+	.ddon-lp-page #mv .download a{
+		-webkit-transition-property: all;-webkit-transition-duration: 0.2s;-webkit-transition-timing-function: linear;
+		-ms-transition-property: all;-ms-transition-duration: 0.2s;-ms-transition-timing-function: easeOutCubic;
+		transition-property: all;transition-duration: 0.2;transition-timing-function: linear;
+	}
+	.ddon-lp-page #mv .download a:hover{opacity:0.7;}
+}
+
+@keyframes cloudmove{0% {opacity:0;}50% {opacity:0.9;}100% {opacity:0;}}
+@-webkit-keyframes cloudmove{0% {opacity:0;}50% {opacity:0.9;}100% {opacity:0;}}
+@-moz-keyframes cloudmove{0% {opacity:0;}50% {opacity:0.9;}100% {opacity:0;}}
+
+.ddon-lp-page { position: relative; min-height: 100vh; background-color: #090807; color: #fff; font-size: 14px; line-height: 1.5; }
+.ddon-lp-page .lazyload { opacity: 1 !important; background-repeat: no-repeat; background-position: center center; }
+.ddon-lp-page #what .contents .catch,
+.ddon-lp-page #what .contents .read,
+.ddon-lp-page #job .contents .title,
+.ddon-lp-page #job .contents .chara,
+.ddon-lp-page #job .contents .read,
+.ddon-lp-page #job .contents .ss,
+.ddon-lp-page #story .contents .main,
+.ddon-lp-page #story .contents .catch,
+.ddon-lp-page #story .contents .voice,
+.ddon-lp-page #story .contents .voice1,
+.ddon-lp-page #story .contents .voice2,
+.ddon-lp-page #world .contents,
+.ddon-lp-page #world li,
+.ddon-lp-page #movie h2 { background-repeat: no-repeat; background-position: center center; }
+.ddon-lp-page #hd li.capcom img,
+.ddon-lp-page #hd li.cog img { width: auto; max-width: 100%; height: auto; }
