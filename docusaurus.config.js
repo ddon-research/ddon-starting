@@ -41,9 +41,9 @@ const config = {
           tagName: 'script',
           attributes: { type: 'text/javascript' },
           innerHTML:
-            "(function(){try{if(localStorage.getItem('ddon-starting-locale')==='ja')return;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<ls.length;i++){if(/^ja\\b/i.test(ls[i]||''))return;}var b=" +
+            "(function(){try{var p=localStorage.getItem('ddon-locale');if(p==='ja')return;if(p!=='en'){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^ja\\b/i.test(l))return;}var b=" +
             JSON.stringify(baseUrl) +
-            ",p=location.pathname;if(p===b.slice(0,-1))p=b;if(p.indexOf(b)!==0)return;var r=p.slice(b.length);if(r==='en'||r.indexOf('en/')===0)return;location.replace(b+'en/'+r+location.search+location.hash);}catch(e){}})();",
+            ",q=location.pathname;if(q===b.slice(0,-1))q=b;if(q.indexOf(b)!==0)return;var r=q.slice(b.length);if(r==='en'||r.indexOf('en/')===0)return;location.replace(b+'en/'+r+location.search+location.hash);}catch(e){}})();",
         },
       ],
   presets: [
@@ -70,10 +70,11 @@ const config = {
       colorMode: { defaultMode: 'light', disableSwitch: true, respectPrefersColorScheme: false },
       navbar: {
         items: [
+          { type: 'custom-membersDropdown', href: membersHref, label: english ? 'Members Site' : 'メンバーサイト', position: 'left', className: 'gnavi-tab' },
+          { type: 'html', position: 'left', value: tab('レスタニアニュース', 'Lestania News') },
+          { type: 'custom-manualPlatformDropdown', href: manualHref, label: english ? 'Play Manual' : 'プレイマニュアル', position: 'left', className: 'gnavi-tab' },
+          { type: 'custom-shopDropdown', href: shopHref, label: english ? 'Shop & Goods' : 'ショップ＆グッズ', position: 'left', className: 'gnavi-tab' },
           { type: 'custom-startingDropdown', to: '/', label: english ? 'Starting Guide' : 'ゲームの始め方', position: 'left', className: 'gnavi-tab gnavi-current', activeBaseRegex: '.*' },
-          { type: 'html', position: 'left', value: '<a class="gnavi-tab" href="' + membersHref + '" target="_blank" rel="noopener noreferrer">' + (english ? 'Members Site' : 'メンバーサイト') + '</a>' },
-          { type: 'html', position: 'left', value: '<a class="gnavi-tab" href="' + manualHref + '" target="_blank" rel="noopener noreferrer">' + (english ? 'Play Manual' : 'プレイマニュアル') + '</a>' },
-          { type: 'html', position: 'left', value: '<a class="gnavi-tab" href="' + shopHref + '" target="_blank" rel="noopener noreferrer">' + (english ? 'Shop & Goods' : 'ショップ＆グッズ') + '</a>' },
           { type: 'localeDropdown', position: 'right', className: 'gnavi-tab gnavi-simple' },
         ],
       },
