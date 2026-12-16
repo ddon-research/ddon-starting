@@ -14,6 +14,7 @@ export default {
   search: SearchNavbarItem,
   html: HtmlNavbarItem,
   'custom-membersDropdown': (props) => <CrossSiteDropdown site="members" {...props} />,
+  'custom-newsDropdown': (props) => <CrossSiteDropdown site="news" {...props} />,
   'custom-manualPlatformDropdown': (props) => <CrossSiteDropdown site="manual" {...props} />,
   'custom-shopDropdown': (props) => <CrossSiteDropdown site="shop" {...props} />,
   'custom-startingDropdown': StartingDropdown,
