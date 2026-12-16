@@ -27,7 +27,7 @@ export default function NavbarWrapper(props) {
   const currentPlatform = words.platformLinks.find((p) => p.to.slice(1) === rel);
 
   return (
-    <div className="pm-header-wrap">
+    <div className={rel ? 'pm-header-wrap' : 'pm-header-wrap pm-header-wrap--lp'}>
       <Navbar {...props} />
       <div className="pm-crumbs">
         <ol>
