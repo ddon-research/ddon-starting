@@ -1,0 +1,275 @@
+/* DDON Official Landing Page & Starting Guide preservation theme */
+:root {
+  --ifm-color-primary: #a39a72;
+  --ifm-color-primary-dark: #958b62;
+  --ifm-color-primary-darker: #8c835c;
+  --ifm-color-primary-darkest: #736c4c;
+  --ifm-color-primary-light: #ada584;
+  --ifm-color-primary-lighter: #b3ab8c;
+  --ifm-color-primary-lightest: #c3bda3;
+  --ifm-font-family-base: Osaka, 'メイリオ', Meiryo, 'ＭＳ Ｐゴシック', sans-serif;
+  --ifm-navbar-height: 54px;
+  --pm-serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'MS PMincho', serif;
+  --pm-gold: #a39a72;
+}
+
+html, body {
+  background: #141210;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide Docusaurus left doc sidebar since this site is fullscreen-faithful with top navbar + dropdown */
+aside.theme-doc-sidebar-container { display: none !important; }
+main[class*="docMainContainer"] { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
+.container.padding-top--md.padding-bottom--lg { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+.row, .col { margin: 0 !important; padding: 0 !important; }
+
+/* ---- global navigation matching sibling DDON archives ---- */
+.pm-header-wrap {
+  position: relative;
+  z-index: 200;
+  width: 100%;
+  background: linear-gradient(180deg, #211e19 0%, #11100e 100%);
+  border-bottom: 1px solid #4d432e;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+.navbar {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  height: 50px;
+  padding: 0;
+}
+.navbar__inner {
+  max-width: 980px;
+  height: 50px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.navbar__items { height: 100%; }
+.navbar__item { padding: 0; }
+.gnavi-tab,
+.navbar__link.gnavi-tab {
+  display: block;
+  padding: 0 16px;
+  font-family: var(--pm-serif);
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 50px;
+  letter-spacing: 0.02em;
+  color: #b7ae94;
+  text-shadow: 0 1px 2px #000;
+  border-right: 1px solid rgba(163, 154, 114, 0.25);
+  white-space: nowrap;
+}
+.navbar__link.gnavi-current,
+.navbar__link.gnavi-current:hover {
+  color: #fffaf0;
+  text-shadow: 0 0 8px rgba(232, 198, 110, 0.75), 0 1px 2px #000;
+  position: relative;
+}
+.navbar__link.gnavi-current::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 2px;
+  height: 2px;
+  background: radial-gradient(ellipse at center, #fff0bd 0%, rgba(232, 198, 110, 0.6) 60%, transparent 100%);
+}
+.navbar__link.gnavi-simple { font-size: 13px; color: #cfc6a2; border-right: none; }
+.navbar__link.gnavi-simple:hover { color: #fff; text-decoration: none; }
+a.gnavi-tab, a.gnavi-tab:hover { text-decoration: none; color: #fffaf0; }
+
+/* ---- Starting dropdown ---- */
+.pm-gnavi-shop { position: relative; }
+.pm-gnavi-shop-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #1b1915;
+  border: 1px solid #6b5e3f;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
+  z-index: 250;
+}
+.pm-gnavi-shop.is-open .pm-gnavi-shop-menu,
+.pm-gnavi-shop:hover .pm-gnavi-shop-menu { display: block; }
+.pm-gnavi-shop-item a {
+  display: block;
+  padding: 8px 14px;
+  color: #e6dec5;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pm-gnavi-shop-item:last-child a { border-bottom: none; }
+.pm-gnavi-shop-item a:hover { background: #312b20; color: #fff7dd; text-decoration: underline; }
+
+/* ---- Breadcrumbs ---- */
+.pm-crumbs {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 4px 18px 6px;
+  font-size: 12px;
+  color: #a99f83;
+}
+.pm-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pm-crumbs li + li::before { content: '›'; margin-right: 6px; color: #7a7058; }
+.pm-crumbs a { color: #dfd4b2; text-decoration: none; }
+.pm-crumbs a:hover { text-decoration: underline; color: #fff; }
+
+/* ---- Capture date footer ---- */
+.pm-meta {
+  background: #11100e;
+  border-top: 1px solid #352e22;
+  padding: 12px 16px;
+  text-align: center;
+}
+.pm-dates {
+  margin: 0;
+  font-size: 12px;
+  color: #9e9682;
+}
+.pm-dates a { color: #dfd4b2; text-decoration: underline; }
+
+/* ---- Starting Guide platform_select parchment card (override select.css fixed height/position) ---- */
+.ddon-starting-page .platform_select {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  width: 480px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  margin: 28px auto !important;
+  padding: 296px 32px 24px !important;
+  box-sizing: border-box;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+}
+.ddon-starting-page .platform_select p { color: #222; }
+.ddon-starting-page .platform_select ul li a { color: #222 !important; }
+
+/* ---- English locale readability over LP Japanese sprite graphics ---- */
+html[lang="en"] .ddon-lp-page #mv .catch p,
+html[lang="en"] .ddon-lp-page #mv .award p {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(12, 10, 8, 0.78);
+  border: 1px solid rgba(180, 155, 90, 0.45);
+  border-radius: 4px;
+  color: #f6eed6;
+  font-size: 13px;
+  line-height: 1.4;
+}
+html[lang="en"] .ddon-lp-page #what .contents .catch,
+html[lang="en"] .ddon-lp-page #what .contents .read {
+  width: 480px;
+  max-width: calc(100vw - 48px);
+  height: auto;
+  background-image: none !important;
+  background: rgba(12, 10, 8, 0.84);
+  padding: 12px 16px;
+  border: 1px solid rgba(180, 155, 90, 0.5);
+  border-radius: 6px;
+}
+html[lang="en"] .ddon-lp-page #what .contents .read {
+  top: 130px;
+  left: auto;
+  right: 30px;
+}
+html[lang="en"] .ddon-lp-page #what .contents .catch h2,
+html[lang="en"] .ddon-lp-page #what .contents .read p {
+  display: block;
+  margin: 0;
+  color: #f6eed6;
+  font-size: 15px;
+  line-height: 1.55;
+  text-shadow: 0 1px 2px #000;
+}
+html[lang="en"] .ddon-lp-page #what .contents .catch h2 { font-size: 19px; color: #f0dfaa; font-weight: bold; }
+
+html[lang="en"] .ddon-lp-page #job .contents .title,
+html[lang="en"] .ddon-lp-page #job .contents .read {
+  background-image: none !important;
+  background: rgba(12, 10, 8, 0.84);
+  padding: 12px 16px;
+  border: 1px solid rgba(180, 155, 90, 0.5);
+  border-radius: 6px;
+  height: auto;
+}
+html[lang="en"] .ddon-lp-page #job .contents .title h2,
+html[lang="en"] .ddon-lp-page #job .contents .read p {
+  display: block;
+  margin: 0;
+  color: #f6eed6;
+  font-size: 15px;
+  line-height: 1.55;
+}
+html[lang="en"] .ddon-lp-page #job .contents .title h2 { font-size: 18px; color: #f0dfaa; font-weight: bold; }
+
+html[lang="en"] .ddon-lp-page #story .inr .main .catch {
+  background-image: none !important;
+  background: rgba(12, 10, 8, 0.84);
+  padding: 14px 18px;
+  border: 1px solid rgba(180, 155, 90, 0.5);
+  border-radius: 6px;
+  height: auto;
+}
+html[lang="en"] .ddon-lp-page #story .inr .main .catch h2,
+html[lang="en"] .ddon-lp-page #story .inr .main .catch p {
+  display: block;
+  margin: 0 0 6px;
+  color: #f6eed6;
+  font-size: 15px;
+  line-height: 1.55;
+}
+html[lang="en"] .ddon-lp-page #story .inr .main .catch h2 { font-size: 19px; color: #f0dfaa; font-weight: bold; }
+
+html[lang="en"] .ddon-lp-page #world .contents {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+  box-sizing: border-box;
+}
+html[lang="en"] .ddon-lp-page #world .contents h2,
+html[lang="en"] .ddon-lp-page #world .contents p {
+  display: block;
+  width: 720px;
+  max-width: calc(100vw - 40px);
+  margin: 4px auto;
+  padding: 8px 16px;
+  background: rgba(12, 10, 8, 0.86);
+  color: #f6eed6;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+html[lang="en"] .ddon-lp-page #world .contents h2 { font-size: 19px; color: #f0dfaa; font-weight: bold; }
+
+html[lang="en"] .ddon-lp-page #movie h2 {
+  text-indent: 0;
+  background-image: none !important;
+  width: auto;
+  height: auto;
+  font-size: 20px;
+  font-weight: bold;
+  color: #f0dfaa;
+  text-align: center;
+  margin-bottom: 16px;
+}

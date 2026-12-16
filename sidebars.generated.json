@@ -1,0 +1,42 @@
+{
+  "starting": [
+    {
+      "type": "doc",
+      "id": "index",
+      "label": "公式サイトトップ"
+    },
+    {
+      "type": "category",
+      "label": "ゲームの始め方",
+      "collapsible": false,
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "starting/index",
+          "label": "プラットフォーム選択"
+        },
+        {
+          "type": "doc",
+          "id": "starting/ps4",
+          "label": "PlayStation®4"
+        },
+        {
+          "type": "doc",
+          "id": "starting/ps3",
+          "label": "PlayStation®3"
+        },
+        {
+          "type": "doc",
+          "id": "starting/win",
+          "label": "Windows®"
+        },
+        {
+          "type": "doc",
+          "id": "starting/netcafe",
+          "label": "公認ネットカフェ"
+        }
+      ]
+    }
+  ]
+}

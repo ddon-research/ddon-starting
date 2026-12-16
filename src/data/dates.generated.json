@@ -1,0 +1,32 @@
+{
+  "index": {
+    "origPath": "",
+    "captured": "2019-07-06",
+    "url": "https://web.archive.org/web/20190706124846/http://www.dd-on.jp/"
+  },
+  "starting/index": {
+    "origPath": "starting/index.html",
+    "captured": "2019-06-12",
+    "url": "https://web.archive.org/web/20190612210038/http://www.dd-on.jp:80/starting/"
+  },
+  "starting/ps4": {
+    "origPath": "starting/ps4.html",
+    "captured": "2019-06-10",
+    "url": "https://web.archive.org/web/20190610010253/http://www.dd-on.jp:80/starting/ps4.html"
+  },
+  "starting/ps3": {
+    "origPath": "starting/ps3.html",
+    "captured": "2018-03-21",
+    "url": "https://web.archive.org/web/20180321164313/http://www.dd-on.jp/starting/ps3.html?_=1521650590176"
+  },
+  "starting/win": {
+    "origPath": "starting/win.html",
+    "captured": "2018-03-21",
+    "url": "https://web.archive.org/web/20180321164317/http://www.dd-on.jp/starting/win.html?_=1521650594806"
+  },
+  "starting/netcafe": {
+    "origPath": "starting/netcafe.html",
+    "captured": "2018-03-21",
+    "url": "https://web.archive.org/web/20180321164427/http://www.dd-on.jp/starting/netcafe.html?_=1521650665596"
+  }
+}
