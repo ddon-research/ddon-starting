@@ -230,7 +230,7 @@ function processMdx(src, onText, tr) {
   if (tr) {
     // Point cross-repo links inside translated docs to their /en/ locale cleanly
     out = out.replace(
-      /href="(https:\/\/ddon-research\.github\.io\/ddon-(?:members|manual|shop)\/)(?!en\/|info\/special\/)([^"]*)"/g,
+      /href="(https:\/\/ddon-research\.github\.io\/ddon-(?:members|manual|shop|netcafe)\/)(?!en\/|info\/special\/)([^"]*)"/g,
       'href="$1en/$2"'
     );
   }

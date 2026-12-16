@@ -5,7 +5,7 @@ import { useLocale } from '@site/src/components/locale';
 
 export default function StartingDropdown({ type: _type, ...props }) {
   const [open, setOpen] = useState(false);
-  const { words } = useLocale();
+  const { locale, words } = useLocale();
 
   if (props.mobile) {
     return <DefaultNavbarItem {...props} />;
@@ -31,6 +31,16 @@ export default function StartingDropdown({ type: _type, ...props }) {
             </Link>
           </li>
         ))}
+        <li className="pm-gnavi-shop-item">
+          <a
+            href={'https://ddon-research.github.io/ddon-netcafe/' + (locale === 'en' ? 'en/' : '')}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            {locale === 'en' ? 'Official Net Cafe' : '公認ネットカフェサイト'}
+          </a>
+        </li>
       </ul>
     </div>
   );
